@@ -34,7 +34,7 @@ public class GameActivity extends Activity {
     protected void onStop() {
         super.onStop();
         // Abandon an interrupted round so its timer cannot open a screen in the background.
-        gameLogic.stopGame();
+        if (gameLogic != null) { gameLogic.stopGame(); }
         if (!isFinishing()) { finish(); }
     }
 

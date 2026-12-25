@@ -8,6 +8,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+        testInstrumentationRunner = "com.example.whackamole.GameplayChecks"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

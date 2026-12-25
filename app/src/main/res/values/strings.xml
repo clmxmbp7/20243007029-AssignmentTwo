@@ -16,4 +16,5 @@
     <string name="player_scored">%1$s scored:</string>
     <string name="avatar_description">%1$s avatar</string>
     <string name="mole_hole">Mole hole %1$d</string>
+    <string name="visible_mole">Mole in hole %1$d</string>
 </resources>
