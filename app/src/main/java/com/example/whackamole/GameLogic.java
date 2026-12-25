@@ -33,6 +33,9 @@ public class GameLogic {
 
     public GameLogic(Context context, ArrayList<ImageView> moleViews,
                      TextView scoreText, TextView timerText) {
+        if (moleViews.size() != 9) {
+            throw new IllegalArgumentException("A game requires exactly nine mole holes");
+        }
         this.context = context;
         scoreTextView = scoreText;
         timerTextView = timerText;
@@ -77,7 +80,8 @@ public class GameLogic {
             public void onFinish() {
                 if (!isGameRunning) { return; }
                 stopGame();
-                timerTextView.setText(context.getString(R.string.time_format, 0));
+                timeRemaining = 0;
+                timerTextView.setText(context.getString(R.string.time_format, timeRemaining));
                 Intent intent = new Intent(context, PlayerActivity.class);
                 intent.putExtra(EXTRA_FINAL_SCORE, currentScore);
                 context.startActivity(intent);
